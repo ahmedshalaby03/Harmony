@@ -1,0 +1,33 @@
+<section class="cases section-space" id="before-after" aria-labelledby="cases-title">
+  <div class="container">
+    <app-section-header
+      eyebrow="Before & After"
+      title="Real Cases. Real Transformations."
+      description="Explore selected treatment cases from Harmony Dental Clinics."
+      align="center"
+      titleId="cases-title"
+    ></app-section-header>
+
+    <div class="case-grid">
+      @for (image of images; track image.src; let index = $index) {
+        <button type="button" class="case-item" (click)="open(index)" [attr.aria-label]="'Open treatment case ' + (index + 1)">
+          <img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy">
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+          </span>
+        </button>
+      }
+    </div>
+
+    <p class="disclaimer">Treatment outcomes vary according to each patient's individual condition and treatment plan.</p>
+  </div>
+</section>
+
+@if (activeIndex() !== null) {
+  <app-media-lightbox
+    [images]="images"
+    [index]="activeIndex()!"
+    (dismiss)="close()"
+    (navigate)="move($event)"
+  ></app-media-lightbox>
+}

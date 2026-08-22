@@ -1,0 +1,54 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="Harmony Dental Clinics home" (click)="closeMenu()">
+      <img [src]="clinic.logoPath" alt="" width="72" height="72">
+      <span>
+        <strong>Harmony Dental</strong>
+        <small>Clinics</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      @for (item of navigation; track item.href) {
+        <a [href]="item.href">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--primary" [href]="clinic.links.booking">Book Appointment</a>
+    </div>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-controls="mobile-menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" [class.is-open]="menuOpen()">
+    <nav aria-label="Mobile navigation">
+      @for (item of navigation; track item.href) {
+        <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+      }
+    </nav>
+    <div class="mobile-actions">
+      <a
+        class="btn btn--secondary"
+        [href]="clinic.links.whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="closeMenu()"
+      >WhatsApp</a>
+      <a class="btn btn--primary" [href]="clinic.links.booking" (click)="closeMenu()">
+        Book Appointment
+      </a>
+    </div>
+  </div>
+</header>

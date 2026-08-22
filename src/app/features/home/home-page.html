@@ -1,0 +1,133 @@
+<app-hero-section></app-hero-section>
+
+<section class="trust-strip" aria-label="Harmony Dental care highlights">
+  <div class="container trust-strip-grid">
+    <div><span>01</span><strong>British Fellowship</strong><small>in Orthodontics</small></div>
+    <div><span>02</span><strong>Continuous Follow-up</strong><small>throughout treatment</small></div>
+    <div><span>03</span><strong>Modern Techniques</strong><small>for suitable cases</small></div>
+  </div>
+</section>
+
+<section class="doctor section-space" id="doctor" aria-labelledby="doctor-title">
+  <div class="container doctor-shell">
+    <div class="doctor-grid">
+      <div class="doctor-photo">
+        <img [src]="clinic.doctorImagePath" [alt]="clinic.doctor + ' at ' + clinic.name" width="1411" height="1115" loading="lazy">
+        <div class="doctor-stats" aria-label="Harmony Dental Clinics highlights">
+          <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6c2-2 5-1 7 0 2-1 5-2 7 0 4 4 0 9-1 13-1 5-2 8-4 8s-1-7-2-7-1 7-3 7-3-4-4-9C8 15 5 10 9 6Z"/></svg><strong>5+</strong><small>Years Experience</small></div>
+          <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 4 3.4 7 7.6 1.1-5.5 5.3 1.3 7.6-6.8-3.6L9.2 25l1.3-7.6L5 12.1l7.6-1.1L16 4Z"/></svg><strong>1000+</strong><small>Happy Patients</small></div>
+          <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 10 4v7c0 7-4 12-10 15C10 26 6 21 6 14V7l10-4Zm-5 12 3 3 7-7"/></svg><strong>Advanced</strong><small>Techniques</small></div>
+          <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S5 21 5 12a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 9-11 15-11 15Z"/></svg><strong>Patient</strong><small>Focused</small></div>
+        </div>
+      </div>
+      <div class="doctor-copy">
+        <p class="doctor-eyebrow">Your Doctor</p>
+        <h2 id="doctor-title">Meet Dr. Hesham Khatab</h2>
+        <span class="doctor-divider" aria-hidden="true"></span>
+        <p class="doctor-intro">A patient-focused approach built around clear treatment planning, modern techniques and continuous follow-up.</p>
+        <ul class="qualifications">
+          @for (qualification of clinic.qualifications; track qualification) {
+            <li><span aria-hidden="true">✓</span>{{ qualification }}</li>
+          }
+        </ul>
+        <p class="doctor-description">Every treatment journey begins with a clinical assessment and a discussion of the options that are appropriate for your individual needs.</p>
+        <a class="btn btn--primary doctor-cta" [href]="clinic.links.booking">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Zm2 8h3v3H8v-3Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+          Book with Dr. Hesham
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services section-space" id="services" aria-labelledby="services-title">
+  <svg class="icon-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="service-braces" viewBox="0 0 32 32"><path d="M6 10c3 1 5 2 10 2s7-1 10-2M7 21c3-1 5-2 9-2s6 1 9 2M9 8v16m14-16v16M13 10v12m6-12v12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></symbol>
+      <symbol id="service-crown" viewBox="0 0 32 32"><path d="m7 12 5 4 4-7 4 7 5-4-2 12H9L7 12Zm3 15h12" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+      <symbol id="service-sparkle" viewBox="0 0 32 32"><path d="M16 4c1.5 6 4 8.5 10 10-6 1.5-8.5 4-10 10-1.5-6-4-8.5-10-10 6-1.5 8.5-4 10-10Zm9 17c.6 2.3 1.7 3.4 4 4-2.3.6-3.4 1.7-4 4-.6-2.3-1.7-3.4-4-4 2.3-.6 3.4-1.7 4-4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></symbol>
+      <symbol id="service-implant" viewBox="0 0 32 32"><path d="M11 7h10m-9 4h8m-7 4h6m-5 4h4m-3 0v7h2v-7M9 4h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></symbol>
+      <symbol id="service-root" viewBox="0 0 32 32"><path d="M9 7c1-3 4-3 7-1 3-2 6-2 7 1 2 5-2 8-3 13-.5 3-2 7-4 7s-2-5-3-8c-1-4-6-7-4-12Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+      <symbol id="service-filling" viewBox="0 0 32 32"><path d="M9 7c1-3 4-3 7-1 3-2 6-2 7 1 2 5-2 8-3 13-.5 3-2 7-4 7s-2-5-3-8c-1-4-6-7-4-12Zm5 2 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+      <symbol id="service-clean" viewBox="0 0 32 32"><path d="M11 5v20m-4-4h8M22 5c0 5-3 7-3 11 0 3 1 7 3 10 2-3 3-7 3-10 0-4-3-6-3-11Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></symbol>
+      <symbol id="service-whitening" viewBox="0 0 32 32"><path d="M9 8c1-3 4-3 7-1 3-2 6-2 7 1 2 5-2 8-3 13-.5 3-2 6-4 6s-2-4-3-7c-1-4-6-7-4-12Zm17-4v6m-3-3h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+    </defs>
+  </svg>
+  <div class="container">
+    <app-section-header
+      eyebrow="Comprehensive Care"
+      title="Our Dental Services"
+      description="Thoughtful dental care with treatment options selected after clinical assessment and a clear discussion with your dentist."
+      align="center"
+      titleId="services-title"
+    ></app-section-header>
+    <div class="service-grid">
+      @for (service of services; track service.id) {
+        <article class="service-card" [class.service-card--featured]="service.featured">
+          <div class="service-icon"><svg aria-hidden="true"><use [attr.href]="'#service-' + service.icon"></use></svg></div>
+          <div class="service-content">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            @if (service.highlight) { <strong class="service-highlight">{{ service.highlight }}</strong> }
+            @if (service.details) {
+              <ul>@for (detail of service.details; track detail) { <li>{{ detail }}</li> }</ul>
+            }
+            @if (service.note) { <small>{{ service.note }}</small> }
+            @if (service.cta) { <a [href]="clinic.links.booking">{{ service.cta }} <span aria-hidden="true">→</span></a> }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pricing section-space" id="pricing" aria-labelledby="pricing-title">
+  <div class="container pricing-panel">
+    <div class="pricing-copy">
+      <p class="section-label">Orthodontic Treatment</p>
+      <h2 id="pricing-title">A More Confident Smile, With a Flexible Payment Plan</h2>
+      <p>Orthodontic treatment for both arches with continuous clinical follow-up throughout your treatment journey.</p>
+      <ul><li>Continuous follow-up</li><li>Orthodontic wax</li><li>Orthodontic toothbrush</li></ul>
+      <a class="btn btn--primary" [href]="clinic.links.booking">Start Your Orthodontic Journey</a>
+    </div>
+    <div class="price-details" aria-label="Orthodontic payment details">
+      <div class="total-price"><small>Full treatment · both arches</small><strong>15,000 <span>EGP</span></strong></div>
+      <div><strong>4,500 EGP</strong><span>Down payment</span></div>
+      <div><strong>700 EGP</strong><span>Monthly installment</span></div>
+      <div><strong>15 Months</strong><span>Installment period</span></div>
+    </div>
+  </div>
+</section>
+
+<app-case-gallery></app-case-gallery>
+<app-videos-section></app-videos-section>
+
+<section class="why section-space" id="why-harmony" aria-labelledby="why-title">
+  <div class="container">
+    <app-section-header
+      eyebrow="Why Harmony"
+      title="Care Built Around Your Treatment Journey"
+      description="A clean, modern approach supported by real treatment options and ongoing patient follow-up."
+      align="center"
+      titleId="why-title"
+    ></app-section-header>
+    <div class="why-grid">
+      @for (item of whyHarmony; track item[0]; let index = $index) {
+        <article><span>0{{ index + 1 }}</span><h3>{{ item[0] }}</h3><p>{{ item[1] }}</p></article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-clinic-gallery></app-clinic-gallery>
+<app-reviews-carousel></app-reviews-carousel>
+
+<app-booking-section></app-booking-section>
+
+<app-faq-section></app-faq-section>
+
+<app-clinics-section></app-clinics-section>
+
+<app-location-section></app-location-section>
+
+<app-site-footer></app-site-footer>

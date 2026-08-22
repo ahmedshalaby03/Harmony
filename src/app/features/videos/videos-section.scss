@@ -1,0 +1,4 @@
+.videos { background: var(--surface); }
+.video-grid { display: grid; margin-top: 2.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+video { width: 100%; max-height: 560px; background: #171525; border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-soft); }
+@media (max-width: 700px) { .video-grid { grid-template-columns: 1fr; } }

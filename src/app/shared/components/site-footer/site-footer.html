@@ -1,0 +1,17 @@
+<footer>
+  <div class="container footer-main">
+    <a class="footer-brand" href="#home" aria-label="Harmony Dental Clinics home">
+      <img [src]="clinic.logoPath" alt="" width="80" height="80">
+      <span><strong>{{ clinic.name }}</strong><small>{{ clinic.doctor }}</small></span>
+    </a>
+    <p>Modern, thoughtful dental care with clear guidance and continuous patient follow-up.</p>
+    <nav aria-label="Footer navigation">
+      <a href="#doctor">Doctor</a><a href="#services">Services</a><a href="#before-after">Cases</a>
+      <a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#location">Location &amp; Contact</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {{ year }} {{ clinic.name }}. All rights reserved.</span>
+    <span>Medical information is general and does not replace a clinical examination.</span>
+  </div>
+</footer>

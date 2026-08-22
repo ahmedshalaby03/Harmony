@@ -1,0 +1,104 @@
+<section class="booking section-space" id="booking" aria-labelledby="booking-title">
+  <div class="container booking-layout">
+    <div class="booking-intro">
+      <app-section-header
+        eyebrow="Plan Your Visit"
+        title="Request Your Appointment"
+        description="Choose your preferred day and our reception team will contact you to arrange the exact appointment time."
+        titleId="booking-title"
+      ></app-section-header>
+      <ol class="booking-steps" aria-label="Appointment request steps">
+        <li><span>1</span><div><strong>Choose Your Service</strong><small>Select the care you would like to discuss.</small></div></li>
+        <li><span>2</span><div><strong>Choose Your Preferred Day</strong><small>No appointment hour is needed.</small></div></li>
+        <li><span>3</span><div><strong>Enter Your Contact Details</strong><small>Reception will call to arrange the exact time.</small></div></li>
+      </ol>
+    </div>
+
+    <form class="booking-form" [formGroup]="bookingForm" (ngSubmit)="submit()" novalidate>
+      <div class="field field--wide">
+        <label for="booking-service"><span>01</span>Choose Your Service</label>
+        <select id="booking-service" formControlName="service" autocomplete="off">
+          <option value="" disabled>Select a dental service</option>
+          @for (service of clinic.booking.services; track service) {
+            <option [value]="service">{{ service }}</option>
+          }
+        </select>
+        @if (bookingForm.controls.service.touched && bookingForm.controls.service.invalid) {
+          <small class="field-error">Please choose a service.</small>
+        }
+      </div>
+
+      <div class="field field--wide">
+        <label for="booking-date"><span>02</span>Choose Your Preferred Day</label>
+        <input id="booking-date" type="date" formControlName="preferredDate" [min]="minDate">
+        @if (bookingForm.controls.preferredDate.touched && bookingForm.controls.preferredDate.invalid) {
+          <small class="field-error">Choose an available day from {{ minDate }} onwards.</small>
+        }
+        <small class="field-hint">Reception will contact you to agree the exact appointment time.</small>
+      </div>
+
+      <div class="field">
+        <label for="booking-name"><span>03</span>Full Name</label>
+        <input id="booking-name" type="text" formControlName="name" autocomplete="name" maxlength="100" placeholder="Your full name">
+        @if (bookingForm.controls.name.touched && bookingForm.controls.name.invalid) {
+          <small class="field-error">Enter a valid full name.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="booking-phone">Phone Number</label>
+        <input id="booking-phone" type="tel" formControlName="phone" autocomplete="tel" inputmode="tel" placeholder="010XXXXXXXX">
+        @if (bookingForm.controls.phone.touched && bookingForm.controls.phone.invalid) {
+          <small class="field-error">Enter an Egyptian mobile number such as 010XXXXXXXX.</small>
+        }
+      </div>
+
+      <div class="field field--wide">
+        <label for="booking-notes">Notes <small>(Optional)</small></label>
+        <textarea id="booking-notes" formControlName="notes" rows="3" maxlength="500" placeholder="Anything you would like reception to know"></textarea>
+        <small class="character-count">{{ bookingForm.controls.notes.value.length }} / 500</small>
+      </div>
+
+      <div class="honeypot" aria-hidden="true">
+        <label for="booking-website">Website</label>
+        <input id="booking-website" type="text" formControlName="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      @if (showError()) {
+        <div class="submission-message submission-message--error" role="alert">
+          <strong>We couldn't submit your request.</strong>
+          <span>Please try again or contact our reception team on WhatsApp.</span>
+          <a [href]="clinic.links.whatsapp" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
+      }
+
+      <button class="btn submit-button" type="submit" [disabled]="submitDisabled">
+        @if (isSubmitting()) { <span class="spinner" aria-hidden="true"></span> }
+        {{ buttonLabel() }}
+      </button>
+      <p class="privacy-copy">By submitting your information, you agree that Harmony Dental Clinics may contact you regarding your appointment request.</p>
+    </form>
+  </div>
+</section>
+
+@if (showSuccess() && lastSubmittedPayload(); as appointment) {
+  <div class="success-backdrop" role="presentation" (click)="closeSuccess()">
+    <section class="success-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-success-title" (click)="$event.stopPropagation()">
+      <button class="success-close" type="button" aria-label="Close appointment request summary" (click)="closeSuccess()">×</button>
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <p class="success-eyebrow">Request Submitted</p>
+      <h2 id="booking-success-title">Appointment Request Received</h2>
+      <p>Our reception team will contact you shortly to confirm the exact appointment time.</p>
+      <dl>
+        <div><dt>Patient</dt><dd>{{ appointment.name }}</dd></div>
+        <div><dt>Service</dt><dd>{{ appointment.service }}</dd></div>
+        <div><dt>Preferred Day</dt><dd>{{ formatPreferredDay(appointment.preferredDate) }}</dd></div>
+        @if (submittedResponse()?.appointmentId; as reference) {
+          <div><dt>Reference Number</dt><dd>{{ reference }}</dd></div>
+        }
+      </dl>
+      <a class="btn success-whatsapp" [href]="followUpWhatsappUrl()" target="_blank" rel="noopener noreferrer">Chat With Reception</a>
+      <button class="done-button" type="button" (click)="closeSuccess()">Done</button>
+    </section>
+  </div>
+}

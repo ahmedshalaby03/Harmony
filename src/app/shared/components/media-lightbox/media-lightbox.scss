@@ -1,0 +1,77 @@
+.lightbox {
+  display: grid;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  padding: 4rem 5rem 2rem;
+  color: #fff;
+  background: rgba(12, 14, 22, 0.94);
+  backdrop-filter: blur(12px);
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 1rem;
+  animation: lightbox-in 180ms ease both;
+}
+
+button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  place-items: center;
+}
+
+button:hover { background: rgba(255, 255, 255, 0.18); }
+button svg { width: 24px; height: 24px; }
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+figure {
+  display: grid;
+  min-width: 0;
+  max-height: calc(100dvh - 6rem);
+  margin: 0;
+  justify-items: center;
+  gap: 0.8rem;
+}
+
+img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 8rem);
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.4);
+}
+
+figcaption { color: rgba(255, 255, 255, 0.78); font-size: 0.8rem; font-weight: 700; }
+
+@keyframes lightbox-in { from { opacity: 0; } }
+
+@media (max-width: 600px) {
+  .lightbox {
+    padding: 4rem 0.75rem 5rem;
+    grid-template-columns: 1fr;
+  }
+
+  figure { max-height: calc(100dvh - 9rem); }
+  img { max-height: calc(100dvh - 11rem); }
+
+  .lightbox-nav {
+    position: absolute;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .lightbox-nav--previous { left: calc(50% - 58px); }
+  .lightbox-nav--next { right: calc(50% - 58px); }
+}

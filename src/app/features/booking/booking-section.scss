@@ -1,0 +1,49 @@
+:host { display: block; }
+.booking { color: #fff; background: #171525; }
+.booking-layout { display: grid; grid-template-columns: minmax(0,.78fr) minmax(520px,1fr); align-items: start; gap: clamp(2.5rem,6vw,6rem); }
+.booking-intro { position: sticky; top: 120px; }
+.booking-intro ::ng-deep .section-header h2 { color: #fff; }
+.booking-intro ::ng-deep .section-header p { color: #b9b5c7; }
+.booking-steps { display: grid; margin: 2.2rem 0 0; padding: 0; list-style: none; gap: 1.25rem; }
+.booking-steps li { display: grid; grid-template-columns: 38px 1fr; gap: 1rem; align-items: start; }
+.booking-steps > li > span { display: grid; width: 38px; height: 38px; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); border-radius: 50%; font-size: .72rem; font-weight: 800; place-items: center; }
+.booking-steps div { display: grid; gap: .3rem; }
+.booking-steps strong { font-size: .84rem; }
+.booking-steps small { color: #9f9baa; font-size: .72rem; line-height: 1.55; }
+.booking-form { display: grid; position: relative; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.05rem; padding: clamp(1.4rem,3vw,2.4rem); color: var(--text-primary); background: #fff; border-radius: 24px; box-shadow: 0 25px 70px rgba(0,0,0,.25); }
+.field { display: grid; position: relative; align-content: start; gap: .5rem; }
+.field--wide,.submission-message,.submit-button,.privacy-copy { grid-column: 1/-1; }
+.field label { display: flex; align-items: center; gap: .5rem; font-size: .75rem; font-weight: 800; }
+.field label > span { color: var(--harmony-magenta); font-size: .65rem; }
+.field label small { color: var(--text-secondary); font-weight: 600; }
+.field input,.field select,.field textarea { width: 100%; min-height: 51px; padding: .78rem .9rem; color: var(--text-primary); background: #fafafd; border: 1px solid #dfe1e9; border-radius: 11px; outline: 0; transition: border-color 160ms ease,box-shadow 160ms ease,background 160ms ease; }
+.field textarea { min-height: 92px; resize: vertical; line-height: 1.55; }
+.field input:focus,.field select:focus,.field textarea:focus { background: #fff; border-color: var(--harmony-purple); box-shadow: 0 0 0 4px rgba(88,39,139,.1); }
+.field input.ng-invalid.ng-touched,.field select.ng-invalid.ng-touched { border-color: #c93953; }
+.field-error { color: #b4233d; font-size: .67rem; line-height: 1.45; }
+.field-hint,.character-count { color: var(--text-secondary); font-size: .65rem; line-height: 1.45; }
+.character-count { position: absolute; right: .65rem; bottom: .5rem; padding: .2rem; background: #fafafd; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.submit-button { min-height: 58px; margin-top: .25rem; color: #fff; background: linear-gradient(120deg,var(--harmony-magenta),#bd0d62); box-shadow: 0 12px 26px rgba(226,13,107,.25); }
+.submit-button:disabled { cursor: not-allowed; opacity: .62; transform: none; box-shadow: none; }
+.spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+.privacy-copy { margin: -.1rem auto 0; color: var(--text-secondary); font-size: .64rem; line-height: 1.55; text-align: center; }
+.submission-message { display: grid; gap: .35rem; padding: 1rem; background: #fff3f5; border: 1px solid #f1c2cb; border-radius: 11px; }
+.submission-message strong { color: #9d1630; font-size: .8rem; }
+.submission-message span { color: #6f4450; font-size: .7rem; }
+.submission-message a { width: fit-content; margin-top: .25rem; color: var(--harmony-purple); font-size: .72rem; font-weight: 800; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .booking-layout { grid-template-columns: 1fr; }
+  .booking-intro { position: static; }
+  .booking-steps { grid-template-columns: repeat(3,1fr); }
+}
+
+@media (max-width: 650px) {
+  .booking-steps { grid-template-columns: 1fr; }
+  .booking-form { grid-template-columns: 1fr; padding: 1.15rem; border-radius: 18px; }
+  .field { grid-column: 1/-1; }
+  .field input,.field select { min-height: 56px; }
+  .submit-button { min-height: 60px; }
+}

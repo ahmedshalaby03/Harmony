@@ -1,0 +1,192 @@
+@use 'styles/phase-two-global';
+@use 'styles/phase-three-global';
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/manrope-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/fonts/manrope-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/manrope-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/manrope-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('/fonts/manrope-800.woff2') format('woff2');
+}
+
+:root {
+  --harmony-magenta: #e20d6b;
+  --harmony-pink: #f92c82;
+  --harmony-purple: #58278b;
+  --harmony-blue: #2864ae;
+  --harmony-cyan: #1099cc;
+  --harmony-white: #ffffff;
+  --text-primary: #172236;
+  --text-secondary: #5f6878;
+  --surface: #ffffff;
+  --surface-soft: #f8f8fc;
+  --border: #e8e9ef;
+  --shadow: 0 20px 60px rgba(34, 35, 58, 0.12);
+  --shadow-soft: 0 10px 30px rgba(34, 35, 58, 0.08);
+  --container: 1240px;
+  color: var(--text-primary);
+  background: var(--surface);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+  width: min(calc(100% - 40px), var(--container));
+  margin-inline: auto;
+}
+
+.section-space {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 750;
+  line-height: 1;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  color: var(--harmony-white);
+  background: var(--harmony-magenta);
+  box-shadow: 0 10px 24px rgba(226, 13, 107, 0.24);
+}
+
+.btn--primary:hover {
+  background: #c90b5e;
+  box-shadow: 0 14px 30px rgba(226, 13, 107, 0.3);
+}
+
+.btn--secondary {
+  color: var(--harmony-purple);
+  background: var(--surface);
+  border-color: #dcd6e8;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn--secondary:hover {
+  border-color: var(--harmony-purple);
+}
+
+.btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(16, 153, 204, 0.42);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 72px;
+  }
+
+  .container {
+    width: min(calc(100% - 32px), var(--container));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

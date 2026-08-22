@@ -1,0 +1,15 @@
+@if (videos.length) {
+  <section class="videos section-space" id="videos" aria-labelledby="videos-title">
+    <div class="container">
+      <app-section-header eyebrow="Clinic Stories" title="See Harmony in Action" align="center" titleId="videos-title"></app-section-header>
+      <div class="video-grid">
+        @for (video of videos; track video.src) {
+          <video #videoElement controls playsinline preload="metadata" [poster]="video.poster || null" (play)="onPlay(videoElement)">
+            <source [src]="video.src" [type]="video.type">
+            Your browser does not support HTML video.
+          </video>
+        }
+      </div>
+    </div>
+  </section>
+}

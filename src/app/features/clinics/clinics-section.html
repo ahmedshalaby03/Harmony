@@ -1,0 +1,41 @@
+<section class="clinics section-space" id="clinics" aria-labelledby="clinics-title">
+  <div class="container">
+    <app-section-header
+      eyebrow="Our Locations"
+      title="Choose Your Nearest Clinic"
+      description="Select a Harmony Dental clinic to open its exact location and directions in Google Maps."
+      align="center"
+      titleId="clinics-title"
+    ></app-section-header>
+
+    <div class="clinics-grid">
+      @for (clinic of clinics; track clinic.id) {
+        <a
+          class="clinic-card"
+          [href]="clinic.googleMapsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Open ' + clinic.name + ' on Google Maps'"
+        >
+          <span class="clinic-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M26 13c0 7-10 15-10 15S6 20 6 13a10 10 0 1 1 20 0Z" />
+              <circle cx="16" cy="13" r="3.5" />
+            </svg>
+          </span>
+          <span class="clinic-copy">
+            <small>Harmony Dental</small>
+            <strong>{{ clinic.name }}</strong>
+            <span lang="ar" dir="rtl">عيادة {{ clinic.nameAr }}</span>
+          </span>
+          <span class="clinic-link">
+            Google Maps
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M14 7l5 5-5 5" />
+            </svg>
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>

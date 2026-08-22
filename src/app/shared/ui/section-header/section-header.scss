@@ -1,0 +1,31 @@
+.section-header {
+  max-width: 700px;
+}
+
+.section-header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  color: var(--harmony-magenta);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+div {
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.75;
+}

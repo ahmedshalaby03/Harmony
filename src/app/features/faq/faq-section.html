@@ -1,0 +1,30 @@
+<section class="faq section-space" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <app-section-header
+      eyebrow="Helpful Answers"
+      title="Frequently Asked Questions"
+      description="Clear information to help you prepare for your visit. Your dentist will confirm what applies to your individual case."
+      titleId="faq-title"
+    ></app-section-header>
+
+    <div class="accordion">
+      @for (item of questions; track item.question; let index = $index) {
+        <article [class.is-open]="openIndex() === index">
+          <h3>
+            <button
+              type="button"
+              [attr.aria-expanded]="openIndex() === index"
+              [attr.aria-controls]="'faq-answer-' + index"
+              (click)="toggle(index)"
+            >
+              <span>{{ item.question }}</span><i aria-hidden="true"></i>
+            </button>
+          </h3>
+          <div class="answer" [id]="'faq-answer-' + index" [attr.inert]="openIndex() === index ? null : ''">
+            <p>{{ item.answer }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

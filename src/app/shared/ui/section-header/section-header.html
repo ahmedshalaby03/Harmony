@@ -1,0 +1,9 @@
+<header class="section-header" [class.section-header--center]="align() === 'center'">
+  @if (eyebrow()) {
+    <p>{{ eyebrow() }}</p>
+  }
+  <h2 [id]="titleId() || null">{{ title() }}</h2>
+  @if (description()) {
+    <div>{{ description() }}</div>
+  }
+</header>

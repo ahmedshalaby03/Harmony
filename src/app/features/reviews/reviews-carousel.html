@@ -1,0 +1,29 @@
+<section class="reviews section-space" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="reviews-heading">
+      <app-section-header
+        eyebrow="Patient Experiences"
+        title="What Our Patients Say"
+        description="Real review screenshots shared about care at Harmony Dental Clinics."
+        titleId="reviews-title"
+      ></app-section-header>
+      <div class="carousel-controls" aria-label="Review carousel controls">
+        <button type="button" aria-label="Previous reviews" (click)="scroll(-1)">←</button>
+        <button type="button" aria-label="Next reviews" (click)="scroll(1)">→</button>
+      </div>
+    </div>
+
+    <div class="review-track" #track>
+      @for (image of images; track image.src; let index = $index) {
+        <button type="button" class="review-card" (click)="open(index)" [attr.aria-label]="'Open patient review ' + (index + 1)">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy">
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+@if (activeIndex() !== null) {
+  <app-media-lightbox [images]="images" [index]="activeIndex()!" (dismiss)="close()" (navigate)="move($event)"></app-media-lightbox>
+}
